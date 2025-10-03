@@ -15,16 +15,17 @@ def main():
     player = Player(x, y, PLAYER_RADIUS)
     clock = pygame.time.Clock()
     while True:
-        dt = 0
+        timepassed = clock.tick(60)
+        dt = timepassed/1000
         
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        player.update(dt)
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
-        timepassed = clock.tick(60)
-        dt = timepassed/1000
+        
 
 
 if __name__ == "__main__":
