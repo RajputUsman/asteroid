@@ -42,9 +42,15 @@ def main():
         updatable.update(dt)
     
         for obj in asteroids:
+           
             if obj.collided(player) == True:
                 print("Game over!")
                 return
+            
+            for shot in shots:
+                if obj.collided(shot):
+                    obj.split()
+                    shot.kill()
                 # return
         # player.update(dt)
         screen.fill("black")
